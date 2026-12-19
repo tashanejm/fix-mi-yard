@@ -1,5 +1,4 @@
 import { Component, signal, WritableSignal } from '@angular/core';
-import { Card } from 'primeng/card';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SearchCriteria } from '../../components/search-criteria/search-criteria';
 import { QuickSelection } from './quick-selection/quick-selection';
@@ -9,7 +8,6 @@ import { ArticlesAndAdvice } from './articles-and-advice/articles-and-advice';
 @Component({
   selector: 'app-homepage',
   imports: [
-    Card,
     TranslatePipe,
     SearchCriteria,
     QuickSelection,

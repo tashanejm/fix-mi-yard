@@ -1,0 +1,37 @@
+.search-criteria-form {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: center;
+  flex: 1 1 auto;
+  width: 100%;
+
+  @media (width >= 40rem) {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.global-search-input {
+  width: 100%;
+  border-radius: 9999px;
+  padding-right: 3.25rem;
+}
+
+.global-search-button {
+  position: absolute;
+  right: 0.375rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+//:host ::ng-deep .global-search-button .p-button {
+//  border-radius: 9999px;
+//  white-space: nowrap;
+//}

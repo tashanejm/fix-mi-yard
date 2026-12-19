@@ -6,3 +6,18 @@
     padding: 2rem 4rem;
   }
 }
+
+.search-criteria-container {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 2rem;
+  max-width: 38rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+  transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
