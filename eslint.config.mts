@@ -6,17 +6,8 @@ import stylistic from '@stylistic/eslint-plugin';
 import angularTemplateParser from '@angular-eslint/template-parser';
 import angularTemplatePlugin from '@angular-eslint/eslint-plugin-template';
 import angularEslintPlugin from '@angular-eslint/eslint-plugin';
-import angularEslint from '@angular-eslint';
+import angularEslint from 'angular-eslint';
 import { Plugin } from '@eslint/core';
-
-// Helper types
-import type { Linter } from 'eslint';
-
-type Rules = Linter.RulesRecord;
-
-function extractRulesFromConfigArray(configArray: Record<string, unknown>[]): Rules {
-  return configArray.reduce((acc, config) => Object.assign(acc, config?.['rules']), {}) as Rules;
-}
 
 export default defineConfig([
   globalIgnores([
@@ -66,11 +57,13 @@ export default defineConfig([
         ]
       },
     },
+    extends: [
+      ...tsEslint.configs.strictTypeChecked,
+      ...tsEslint.configs.stylisticTypeChecked,
+      ...angularEslint.configs.tsRecommended,
+      stylistic.configs.recommended
+    ],
     rules: {
-      ...extractRulesFromConfigArray(tsEslint.configs.strictTypeChecked as Record<string, unknown>[]),
-      ...extractRulesFromConfigArray(tsEslint.configs.stylisticTypeChecked as Record<string, unknown>[]),
-      ...extractRulesFromConfigArray([angularEslint.configs.recommended]),
-      ...stylistic.configs.recommended.rules,
       '@angular-eslint/directive-selector': [
         'error',
         {
@@ -106,11 +99,11 @@ export default defineConfig([
     plugins: {
       '@angular-eslint/template': angularTemplatePlugin as Record<string, Plugin>
     },
-    // processor: angular.processInlineTemplates,
+    extends: [
+      ...angularEslint.configs.templateAll,
+      ...angularEslint.configs.templateAccessibility
+    ],
     rules: {
-      ...angularTemplatePlugin.configs.recommended.rules as Partial<Rules>,
-      ...angularTemplatePlugin.configs.accessibility.rules as Partial<Rules>,
-      ...angularTemplatePlugin.configs.all.rules as Partial<Rules>,
       '@angular-eslint/template/no-call-expression': [
         'error',
         {
