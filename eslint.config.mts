@@ -5,7 +5,8 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import stylistic from '@stylistic/eslint-plugin';
 import angularTemplateParser from '@angular-eslint/template-parser';
 import angularTemplatePlugin from '@angular-eslint/eslint-plugin-template';
-import angularEslint from '@angular-eslint/eslint-plugin';
+import angularEslintPlugin from '@angular-eslint/eslint-plugin';
+import angularEslint from '@angular-eslint';
 import { Plugin } from '@eslint/core';
 
 // Helper types
@@ -51,7 +52,7 @@ export default defineConfig([
   {
     files: ['**/*.ts'],
     plugins: {
-      '@angular-eslint': angularEslint as any, //could be wrong check copilot version
+      '@angular-eslint': angularEslintPlugin as any,
       '@typescript-eslint': tsEslint.plugin,
       '@stylistic': stylistic
     },
@@ -62,8 +63,7 @@ export default defineConfig([
           './tsconfig.json',
           './tsconfig.app.json',
           './tsconfig.spec.json'
-        ],
-        tsconfigRootDir: process.cwd(),
+        ]
       },
     },
     rules: {

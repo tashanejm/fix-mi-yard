@@ -1,3 +1,84 @@
+@import './styles.css';
+@import '@fontsource-variable/inter';
+
+:root {
+  color-scheme: light dark;
+  --global-background-color: light-dark(var(--p-surface-0), var(--p-surface-900));
+  --global-page-title-background-color: light-dark(var(--p-surface-50), var(--p-surface-900));
+  /*GLOBAL ICONS*/
+  --info-icon-color: light-dark(var(--color-blue-500), var(--color-blue-300));
+  --location-icon-color: light-dark(var(--color-red-500), var(--color-red-300));
+  --rating-icon-color: light-dark(var(--color-yellow-500), var(--color-yellow-300));
+  /*Footer*/
+  --footer-divider-border-color: light-dark(var(--color-gray-700), var(--color-gray-300));
+  /*How It Works*/
+  /*Quick Selection*/
+  --handy-person-icon-color: light-dark(var(--color-yellow-500), var(--color-yellow-100));
+  --landscaping-icon-color: light-dark(var(--color-green-500), var(--color-green-100));
+  --plumbing-icon-color: light-dark(var(--color-blue-500), var(--color-blue-100));
+  --cleaning-icon-color: light-dark(var(--color-purple-500), var(--color-purple-100));
+  --electrical-icon-color: light-dark(var(--color-orange-500), var(--color-orange-100));
+  --concrete-icon-color: light-dark(var(--color-gray-500), var(--color-gray-100));
+  --painting-icon-color: light-dark(var(--color-pink-500), var(--color-pink-100));
+  --roofing-icon-color: light-dark(var(--color-slate-500), var(--color-slate-100));
+  --fencing-icon-color: light-dark(var(--color-amber-700), var(--color-amber-100));
+  --hvac-icon-color: light-dark(var(--color-cyan-500), var(--color-cyan-100));
+  --remodeling-icon-color: light-dark(var(--color-teal-500), var(--color-teal-100));
+  --windows-icon-color: light-dark(var(--color-sky-500), var(--color-sky-100));
+}
+
+.info-icon {
+  color: var(--info-icon-color);
+}
+
+@layer base {
+  html, body {
+    @apply h-full m-0 p-0;
+    font-family: "Inter Variable", sans-serif;
+  }
+
+  body {
+    @apply overflow-auto;
+    background-color: var(--global-background-color);
+  }
+
+  html {
+    @apply text-xs;
+  }
+
+  //@screen md {
+  //  html {
+  //    @apply text-base;
+  //  }
+  //}
+  //
+  //@screen lg {
+  //  html {
+  //    @apply text-lg;
+  //  }
+  //}
+  //
+  //@screen xl {
+  //  html {
+  //    @apply text-xl;
+  //  }
+  //}
+  //
+  //@screen 2xl {
+  //  html {
+  //    @apply text-2xl;
+  //  }
+  //}
+  /* Optional: ensure all elements inherit the font if needed */
+  /* * { font-family: var(--font-roboto); } */
+  /*@theme {*/
+  /*  !* Map Tailwind colors to standard CSS variables *!*/
+  /*  --tailwind-blue-500: theme('colors.blue.500');*/
+  /*  --tailwind-red-500: theme('colors.red.500');*/
+  /*  !* ... add other colors you plan to use ... *!*/
+  /*}*/
+}
+
 .material-symbols-rounded svg {
     width: 2rem;
     height: 2rem;

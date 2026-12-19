@@ -1,0 +1,10 @@
+.main-container {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  container-type: inline-size;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
