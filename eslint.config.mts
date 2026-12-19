@@ -5,23 +5,17 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import stylistic from '@stylistic/eslint-plugin';
 import angularTemplateParser from '@angular-eslint/template-parser';
 import angularTemplatePlugin from '@angular-eslint/eslint-plugin-template';
-import angularEslint from '@angular-eslint/eslint-plugin';
+import angularEslintPlugin from '@angular-eslint/eslint-plugin';
+import angularEslint from 'angular-eslint';
 import { Plugin } from '@eslint/core';
-
-// Helper types
-import type { Linter } from 'eslint';
-
-type Rules = Linter.RulesRecord;
-
-function extractRulesFromConfigArray(configArray: Record<string, unknown>[]): Rules {
-  return configArray.reduce((acc, config) => Object.assign(acc, config?.['rules']), {}) as Rules;
-}
 
 export default defineConfig([
   globalIgnores([
     '**/dist/**',
     '**/e.spec.ts',
+    '**/material-symbols.ts',
     'eslint.config.mjs',
+    '**/scripts/**',
     '**/node_modules/**',
     '.angular/*',
     '**/coverage/**',
@@ -51,7 +45,7 @@ export default defineConfig([
   {
     files: ['**/*.ts'],
     plugins: {
-      '@angular-eslint': angularEslint as any, //could be wrong check copilot version
+      '@angular-eslint': angularEslintPlugin as any,
       '@typescript-eslint': tsEslint.plugin,
       '@stylistic': stylistic
     },
@@ -62,15 +56,16 @@ export default defineConfig([
           './tsconfig.json',
           './tsconfig.app.json',
           './tsconfig.spec.json'
-        ],
-        tsconfigRootDir: process.cwd(),
+        ]
       },
     },
+    extends: [
+      ...tsEslint.configs.strictTypeChecked,
+      ...tsEslint.configs.stylisticTypeChecked,
+      ...angularEslint.configs.tsRecommended,
+      stylistic.configs.recommended
+    ],
     rules: {
-      ...extractRulesFromConfigArray(tsEslint.configs.strictTypeChecked as Record<string, unknown>[]),
-      ...extractRulesFromConfigArray(tsEslint.configs.stylisticTypeChecked as Record<string, unknown>[]),
-      ...extractRulesFromConfigArray([angularEslint.configs.recommended]),
-      ...stylistic.configs.recommended.rules,
       '@angular-eslint/directive-selector': [
         'error',
         {
@@ -106,11 +101,11 @@ export default defineConfig([
     plugins: {
       '@angular-eslint/template': angularTemplatePlugin as Record<string, Plugin>
     },
-    // processor: angular.processInlineTemplates,
+    extends: [
+      ...angularEslint.configs.templateAll,
+      ...angularEslint.configs.templateAccessibility
+    ],
     rules: {
-      ...angularTemplatePlugin.configs.recommended.rules as Partial<Rules>,
-      ...angularTemplatePlugin.configs.accessibility.rules as Partial<Rules>,
-      ...angularTemplatePlugin.configs.all.rules as Partial<Rules>,
       '@angular-eslint/template/no-call-expression': [
         'error',
         {
