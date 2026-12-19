@@ -13,7 +13,9 @@ export default defineConfig([
   globalIgnores([
     '**/dist/**',
     '**/e.spec.ts',
+    '**/material-symbols.ts',
     'eslint.config.mjs',
+    '**/scripts/**',
     '**/node_modules/**',
     '.angular/*',
     '**/coverage/**',
