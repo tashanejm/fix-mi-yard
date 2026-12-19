@@ -43,7 +43,10 @@ function run() {
     let content = fs.readFileSync(filePath, 'utf8');
 
     // Escape backticks and template sequences so it is safe inside a template literal
-    content = content.replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
+    content = content
+      .replace(/\\/g, '\\\\')
+      .replace(/`/g, '\\`')
+      .replace(/\$\{/g, '\\${');
 
     // Normalize newlines to LF inside the generated file for consistency
     content = content.replace(/\r\n?/g, '\n');
