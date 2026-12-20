@@ -1,11 +1,17 @@
-<p-icon-field>
-  <input pInputText type="text" id="global-search-input" class="w-full"
-         role="textbox"
-         [attr.aria-label]="'common.fields.searchCriteria' | translate"
-         [maxLength]="fieldLength.LENGTH_50"
-         [placeholder]="'common.placeholder.whatCanWeHelpYouWith' | translate"
-         [(ngModel)]="value">
-  <p-inputicon class="!inset-y-4">
-    <i class="material-symbols-rounded" [appIcon]="materialSymbols.SEARCH"></i>
-  </p-inputicon>
-</p-icon-field>
+<form class="search-criteria-form" (ngSubmit)="onSubmit()">
+    <input pInputText
+           type="text"
+           id="global-search-input"
+           class="global-search-input"
+           name="searchCriteria"
+           [attr.aria-label]="'common.fields.searchCriteria' | translate"
+           [maxLength]="fieldLength.LENGTH_50"
+           [placeholder]="'common.placeholder.whatCanWeHelpYouWith' | translate"
+           [(ngModel)]="value">
+    <button pButton
+            type="submit"
+            class="global-search-button"
+            [rounded]="true">
+      <i pButtonIcon class="material-symbols-rounded" [appIcon]="materialSymbols.SEARCH"></i>
+    </button>
+</form>

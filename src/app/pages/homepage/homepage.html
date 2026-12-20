@@ -1,11 +1,9 @@
 <div class="flex flex-col w-full">
   <div class="search-background-image w-full flex items-center">
-    <p-card class="w-[70vw] md:w-[40vw]">
-      <ng-template #title>
-        <span>{{'page.homepage.fields.topRatedCertifiedProsInYourArea' | translate}}</span>
-      </ng-template>
+    <div class="search-criteria-container">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">{{'page.homepage.fields.topRatedCertifiedProsInYourArea' | translate}}</h1>
       <app-search-criteria [(value)]="selection"/>
-    </p-card>
+    </div>
   </div>
   <div class="flex flex-col px-16 py-8 gap-4">
     <app-quick-selection (selectionChange)="onSelectionChane($event)"/>
